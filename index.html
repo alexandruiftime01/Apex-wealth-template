@@ -4,6 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apex Wealth Partners - Private Investment Advisory</title>
+    
+    <!-- 
+    ═══════════════════════════════════════════════════════════════════════
+    CUSTOMIZATION GUIDE - Make This Template Your Own
+    ═══════════════════════════════════════════════════════════════════════
+    
+    QUICK SETUP:
+    1. Find & Replace "Apex Wealth Partners" → YOUR COMPANY NAME
+    2. Find & Replace "APEX WEALTH" → YOUR COMPANY NAME
+    3. Update contact information (search for "432 Park Avenue")
+    4. Customize services to match your offerings
+    5. Upload to your web hosting
+    
+    KEY SECTIONS TO CUSTOMIZE:
+    - Line 58: Company name in navigation
+    - Line 134: Hero headline
+    - Line 135: Hero description  
+    - Line 399-452: Services (6 cards)
+    - Line 654-677: Contact information (address, phone, email, hours)
+    - Line 707-708: About text in footer
+    
+    CONTACT FORM:
+    The form currently shows an alert on submit (line 805).
+    To make it work with your email:
+    - Option 1: Use a service like Formspree.io (free)
+    - Option 2: Use your web host's form handler
+    - Option 3: Connect to your email marketing tool
+    
+    FOOTER LINKS:
+    Links in footer are placeholder (#). Update with your actual pages:
+    - Privacy Policy, Terms of Service, etc.
+    
+    COLORS:
+    All colors are defined in CSS variables (line 14-20).
+    Change --gold: #d4af37 to your brand color!
+    
+    ═══════════════════════════════════════════════════════════════════════
+    -->
+    
     <style>
         * {
             margin: 0;
@@ -551,19 +590,19 @@
     <section class="stats">
         <div class="stats-container">
             <div class="stat-card">
-                <div class="stat-number" data-target="2.4">0</div>
-                <div class="stat-label">Billion AUM</div>
+                <div class="stat-number">$2.4B</div>
+                <div class="stat-label">Assets Under Management</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number" data-target="14.7">0</div>
-                <div class="stat-label">Avg Annual Return %</div>
+                <div class="stat-number">14.7%</div>
+                <div class="stat-label">Avg Annual Return</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number" data-target="850">0</div>
+                <div class="stat-number">850+</div>
                 <div class="stat-label">Active Clients</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-number">25</div>
                 <div class="stat-label">Years Experience</div>
             </div>
         </div>
@@ -666,7 +705,7 @@
                     <span class="contact-item-icon">✉️</span>
                     <div>
                         <strong>Email</strong><br>
-                        <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="731217051a001c0100331203160b0416121f071b5d101c1e">[email&#160;protected]</a>
+                        advisors@apexwealth.com
                     </div>
                 </div>
                 <div class="contact-item">
@@ -720,19 +759,19 @@
             <div class="footer-section">
                 <h4>Resources</h4>
                 <ul>
-                    <li><a href="#">Market Insights</a></li>
-                    <li><a href="#">Investment Research</a></li>
-                    <li><a href="#">Tax Strategies</a></li>
-                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#" onclick="return false;">Market Insights</a></li>
+                    <li><a href="#" onclick="return false;">Investment Research</a></li>
+                    <li><a href="#" onclick="return false;">Tax Strategies</a></li>
+                    <li><a href="#" onclick="return false;">Client Portal</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4>Legal</h4>
                 <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">ADV Disclosure</a></li>
-                    <li><a href="#">Compliance</a></li>
+                    <li><a href="#" onclick="return false;">Privacy Policy</a></li>
+                    <li><a href="#" onclick="return false;">Terms of Service</a></li>
+                    <li><a href="#" onclick="return false;">ADV Disclosure</a></li>
+                    <li><a href="#" onclick="return false;">Compliance</a></li>
                 </ul>
             </div>
         </div>
@@ -741,7 +780,7 @@
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Navbar scroll effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
@@ -765,33 +804,6 @@
             particle.style.animationDuration = Math.random() * 20 + 10 + 's';
             particlesContainer.appendChild(particle);
         }
-
-        // Stats counter animation
-        const statNumbers = document.querySelectorAll('.stat-number');
-        const animateStats = (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = parseFloat(entry.target.dataset.target);
-                    const increment = target / 100;
-                    let current = 0;
-                    
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            entry.target.textContent = target.toFixed(1);
-                            clearInterval(timer);
-                        } else {
-                            entry.target.textContent = current.toFixed(1);
-                        }
-                    }, 20);
-                    
-                    observer.unobserve(entry.target);
-                }
-            });
-        };
-
-        const observer = new IntersectionObserver(animateStats, { threshold: 0.5 });
-        statNumbers.forEach(stat => observer.observe(stat));
 
         // Portfolio calculator
         const initial = document.getElementById('initial');
